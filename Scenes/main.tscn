@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="4_jjvhh"]
 [ext_resource type="Script" uid="uid://ysg2if7u6s4e" path="res://Scripts/boss_raycast.gd" id="5_21xkr"]
 [ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="5_kry3j"]
+[ext_resource type="Shader" uid="uid://cadpcfd7i7xkb" path="res://Shaders/grid_scroller.gdshader" id="7_6bp64"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0cvp5"]
 viewport_path = NodePath("SubViewport")
@@ -20,6 +21,18 @@ shader_parameter/color_offset = 0.0
 shader_parameter/mask_brightness = 1.0
 shader_parameter/aspect = 0.75
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s7rlf"]
+shader = ExtResource("7_6bp64")
+shader_parameter/bg_color = Color(0.03, 0.03, 0.07, 1)
+shader_parameter/line_color = Color(0.1, 0.1, 0.3, 1)
+shader_parameter/glow_color = Color(0.2, 0.4, 1, 1)
+shader_parameter/grid_size = 0.02700000058398
+shader_parameter/line_thickness = 0.002
+shader_parameter/scroll_speed = 0.06
+shader_parameter/motion_strength = 0.007
+shader_parameter/motion_speed1 = 0.03
+shader_parameter/motion_speed2 = 0.015
+
 [node name="Main" type="Node2D" unique_id=371546970]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=485899941 node_paths=PackedStringArray("subviewport_node")]
@@ -31,6 +44,11 @@ subviewport_node = NodePath("../SubViewport")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=704369403]
 size = Vector2i(360, 360)
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport" unique_id=568173734]
+material = SubResource("ShaderMaterial_s7rlf")
+offset_right = 400.0
+offset_bottom = 400.0
 
 [node name="Camera" parent="SubViewport" unique_id=970803550 instance=ExtResource("2_bo1nx")]
 position = Vector2(180, 180)
