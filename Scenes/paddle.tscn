@@ -1,17 +1,11 @@
 [gd_scene format=3 uid="uid://b4yqt20fg36v4"]
 
 [ext_resource type="Script" uid="uid://biodko6csqrir" path="res://Scripts/paddle.gd" id="1_krcey"]
-[ext_resource type="Texture2D" uid="uid://bx86461glea4r" path="res://icon.svg" id="1_nxw3c"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_s7wsd"]
-radius = 31.06445
+[ext_resource type="Texture2D" uid="uid://cab232tdqmlov" path="res://Assets/annular_sector.png" id="2_krcey"]
 
 [node name="Paddle" type="CharacterBody2D" unique_id=1842957477]
 script = ExtResource("1_krcey")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=748580768]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_nxw3c")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1310957151]
-shape = SubResource("CircleShape2D_s7wsd")
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_krcey")
