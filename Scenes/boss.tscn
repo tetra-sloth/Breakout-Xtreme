@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c3gqq3u58sph1"]
 
 [ext_resource type="Texture2D" uid="uid://bmovbfadebf5v" path="res://Assets/skeleton_placeholder.png" id="1_0154r"]
+[ext_resource type="Script" uid="uid://dtld7wi1bn2k7" path="res://Scripts/boss.gd" id="1_wwfse"]
 
 [node name="Boss" type="Area2D" unique_id=1702372058]
+script = ExtResource("1_wwfse")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2026960920]
 position = Vector2(0, -22)
