@@ -2,11 +2,67 @@
 
 [ext_resource type="PackedScene" uid="uid://b4yqt20fg36v4" path="res://Scenes/paddle.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://blhi8x5ut2a7m" path="res://Scenes/camera.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://c3gqq3u58sph1" path="res://Scenes/boss.tscn" id="3_8gbba"]
+[ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="5_kry3j"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0cvp5"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s7wsd"]
+resource_local_to_scene = true
+shader = ExtResource("4_jjvhh")
+shader_parameter/tex = SubResource("ViewportTexture_0cvp5")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.0
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
 
 [node name="Main" type="Node2D" unique_id=371546970]
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=485899941 node_paths=PackedStringArray("subviewport_node")]
+material = SubResource("ShaderMaterial_s7wsd")
+offset_right = 360.0
+offset_bottom = 360.0
+script = ExtResource("5_kry3j")
+subviewport_node = NodePath("../SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=704369403]
+size = Vector2i(360, 360)
+
 [node name="Camera" parent="." unique_id=970803550 instance=ExtResource("2_bo1nx")]
-position = Vector2(320, 180)
+position = Vector2(180, 180)
 
 [node name="Paddle" parent="." unique_id=1842957477 instance=ExtResource("1_jjgbg")]
-position = Vector2(189, 164)
+position = Vector2(180, 180)
+collision_layer = 32769
+collision_mask = 32769
+
+[node name="Position Tracker" type="Node2D" parent="." unique_id=221382049]
+
+[node name="LEFT" type="RayCast2D" parent="Position Tracker" unique_id=1694632201]
+position = Vector2(180, 180)
+rotation = 1.5707964
+target_position = Vector2(0, 500)
+collision_mask = 32768
+
+[node name="RIGHT" type="RayCast2D" parent="Position Tracker" unique_id=386685495]
+position = Vector2(180, 180)
+rotation = -1.5707964
+target_position = Vector2(0, 500)
+collision_mask = 32768
+
+[node name="UP" type="RayCast2D" parent="Position Tracker" unique_id=303779348]
+position = Vector2(180, 180)
+rotation = -3.1415925
+target_position = Vector2(0, 500)
+collision_mask = 32768
+
+[node name="DOWN" type="RayCast2D" parent="Position Tracker" unique_id=1983644018]
+position = Vector2(180, 180)
+target_position = Vector2(0, 500)
+collision_mask = 32768
+
+[node name="Boss" parent="." unique_id=1702372058 instance=ExtResource("3_8gbba")]
+position = Vector2(180, 357)

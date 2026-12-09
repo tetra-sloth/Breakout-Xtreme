@@ -15,13 +15,17 @@ run/main_scene="uid://dqqdmismi0wka"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GlobalVariables="*uid://c3f47k8b02npm"
+
 [display]
 
-window/size/viewport_width=640
+window/size/viewport_width=360
 window/size/viewport_height=360
 window/size/mode=3
+window/size/borderless=true
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bsm2r0byiwxy7"]
+
+[ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="1_xk6pq"]
+[ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="2_6iw3l"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0cvp5"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s7wsd"]
+resource_local_to_scene = true
+shader = ExtResource("1_xk6pq")
+shader_parameter/tex = SubResource("ViewportTexture_0cvp5")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.0
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
+
+[node name="CRT" type="ColorRect" unique_id=1024774044 node_paths=PackedStringArray("subviewport_node")]
+material = SubResource("ShaderMaterial_s7wsd")
+offset_right = 360.0
+offset_bottom = 360.0
+script = ExtResource("2_6iw3l")
+subviewport_node = NodePath("")
