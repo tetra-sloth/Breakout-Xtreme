@@ -37,9 +37,9 @@ func move():
 func update_rays():
 	for ray in rays:
 		if not ray.is_colliding() and ray not in free_raycasts:
-			free_raycasts.append(self)
+			free_raycasts.append(ray)
 		if ray.is_colliding() and ray in free_raycasts:
-			free_raycasts.erase(self)
+			free_raycasts.erase(ray)
 
 
 func _on_timer_timeout() -> void:
