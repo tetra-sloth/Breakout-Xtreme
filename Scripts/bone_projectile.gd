@@ -1,0 +1,23 @@
+extends Area2D
+
+@onready var camera = get_tree().get_first_node_in_group("Camera")
+
+const speed := 80.0
+
+func _ready() -> void:
+	camera.shake(3.0, 20.0)
+	look_at(Vector2(180, 180))
+
+
+func _process(delta: float) -> void:
+	global_position = global_position.move_toward(Vector2(180, 180), speed * delta)
+
+	if self.global_position == Vector2(180, 180):
+		self.queue_free()
+
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		camera.shake(3.0, 50.0)
+		self.queue_free()

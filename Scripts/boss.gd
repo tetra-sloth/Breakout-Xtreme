@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	print(free_raycasts.size())
+	#print(free_raycasts.size())
 	update_rays()
 
 
@@ -50,5 +50,11 @@ func update_rays():
 			free_raycasts.erase(ray)
 
 
+func spawn_projectile():
+	var bone = preload("res://Scenes/bone_projectile.tscn").instantiate()
+	bone.global_position = self.global_position
+	self.add_sibling(bone)
+
 func _on_timer_timeout() -> void:
 	move()
+	spawn_projectile()

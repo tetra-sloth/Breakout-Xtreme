@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://neeil4vqygvc"]
+
+[ext_resource type="Texture2D" uid="uid://bx86461glea4r" path="res://icon.svg" id="1_ih465"]
+[ext_resource type="Script" uid="uid://c5x3k67mntjao" path="res://Scripts/bone_projectile.gd" id="1_t2v8y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
+size = Vector2(14, 4)
+
+[node name="Bone Projectile" type="Area2D" unique_id=821975899]
+script = ExtResource("1_t2v8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1996306761]
+rotation = 1.5707964
+scale = Vector2(0.031249998, 0.1)
+texture = ExtResource("1_ih465")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=666904068]
+shape = SubResource("RectangleShape2D_s7wsd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
