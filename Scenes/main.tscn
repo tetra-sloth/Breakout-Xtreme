@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://dqqdmismi0wka"]
 
+[ext_resource type="PackedScene" uid="uid://b4yqt20fg36v4" path="res://Scenes/paddle.tscn" id="1_jjgbg"]
+
 [node name="Main" type="Node2D" unique_id=371546970]
 
-[node name="Paddle" type="CharacterBody2D" parent="." unique_id=402981143]
+[node name="Pivot" type="Marker2D" parent="." unique_id=1328869029]
+position = Vector2(320, 180)
+
+[node name="Paddle" parent="Pivot" unique_id=1842957477 instance=ExtResource("1_jjgbg")]
+position = Vector2(-320, -180)
