@@ -1,5 +1,7 @@
 extends Area2D
 
+@export var camera : Camera2D
+
 @export var left: RayCast2D
 @export var right: RayCast2D
 @export var up: RayCast2D
@@ -10,6 +12,7 @@ extends Area2D
 var boss_spawn := {}
 var free_raycasts: Array[RayCast2D] = []
 
+var ct = down
 func _ready() -> void:
 	boss_spawn = {
 		#left: Vector2(-360, 0),
@@ -31,9 +34,14 @@ func _process(delta: float) -> void:
 
 func move():
 	var c = free_raycasts[randi_range(0, len(free_raycasts)-1)]
-	self.global_position = Vector2(boss_spawn[c].x, boss_spawn[c].y)
-	self.rotation = boss_spawn[c].z
-
+	if c != ct:
+		ct = c
+		camera.shake(2.0, 10.0)
+		self.global_position = Vector2(boss_spawn[c].x, boss_spawn[c].y)
+		self.rotation = boss_spawn[c].z
+	else:
+		move()
+	
 func update_rays():
 	for ray in rays:
 		if not ray.is_colliding() and ray not in free_raycasts:
