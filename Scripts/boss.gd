@@ -12,10 +12,14 @@ var free_raycasts: Array[RayCast2D] = []
 
 func _ready() -> void:
 	boss_spawn = {
-		left: Vector2(-360, 0),
-		right: Vector2(360, 0),
-		up: Vector2(0, -360),
-		down: Vector2(0, 360),
+		#left: Vector2(-360, 0),
+		#right: Vector2(360, 0),
+		#up: Vector2(0, -360),
+		#down: Vector2(0, 360),
+		left: Vector3(0, 180, 90),
+		right: Vector3(360, 180, -90),
+		up: Vector3(180, 0, 180),
+		down: Vector3(180, 360, 0),
 	}
 	free_raycasts = [left, right, up, down]
 
@@ -25,9 +29,18 @@ func _process(delta: float) -> void:
 	update_rays()
 
 
+func move():
+	var c = free_raycasts[randi_range(0, len(free_raycasts)-1)]
+	self.global_position = Vector2(boss_spawn[c].x, boss_spawn[c].y)
+	self.rotation = boss_spawn[c].z
+
 func update_rays():
 	for ray in rays:
 		if not ray.is_colliding() and ray not in free_raycasts:
 			free_raycasts.append(self)
 		if ray.is_colliding() and ray in free_raycasts:
 			free_raycasts.erase(self)
+
+
+func _on_timer_timeout() -> void:
+	move()

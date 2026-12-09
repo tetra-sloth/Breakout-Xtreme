@@ -23,7 +23,6 @@ shader_parameter/aspect = 0.75
 [node name="Main" type="Node2D" unique_id=371546970]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=485899941 node_paths=PackedStringArray("subviewport_node")]
-visible = false
 material = SubResource("ShaderMaterial_s7wsd")
 offset_right = 360.0
 offset_bottom = 360.0
@@ -33,44 +32,44 @@ subviewport_node = NodePath("../SubViewport")
 [node name="SubViewport" type="SubViewport" parent="." unique_id=704369403]
 size = Vector2i(360, 360)
 
-[node name="Camera" parent="." unique_id=970803550 instance=ExtResource("2_bo1nx")]
+[node name="Camera" parent="SubViewport" unique_id=970803550 instance=ExtResource("2_bo1nx")]
 position = Vector2(180, 180)
 
-[node name="Paddle" parent="." unique_id=1842957477 instance=ExtResource("1_jjgbg")]
+[node name="Paddle" parent="SubViewport" unique_id=1842957477 instance=ExtResource("1_jjgbg")]
 position = Vector2(180, 180)
 collision_layer = 32769
 collision_mask = 32769
 
-[node name="Position Tracker" type="Node2D" parent="." unique_id=221382049]
+[node name="Position Tracker" type="Node2D" parent="SubViewport" unique_id=221382049]
 
-[node name="LEFT" type="RayCast2D" parent="Position Tracker" unique_id=1694632201]
+[node name="LEFT" type="RayCast2D" parent="SubViewport/Position Tracker" unique_id=1694632201]
 position = Vector2(180, 180)
 rotation = 1.5707964
 target_position = Vector2(0, 500)
 collision_mask = 32768
 script = ExtResource("5_21xkr")
 
-[node name="RIGHT" type="RayCast2D" parent="Position Tracker" unique_id=386685495]
+[node name="RIGHT" type="RayCast2D" parent="SubViewport/Position Tracker" unique_id=386685495]
 position = Vector2(180, 180)
 rotation = -1.5707964
 target_position = Vector2(0, 500)
 collision_mask = 32768
 script = ExtResource("5_21xkr")
 
-[node name="UP" type="RayCast2D" parent="Position Tracker" unique_id=303779348]
+[node name="UP" type="RayCast2D" parent="SubViewport/Position Tracker" unique_id=303779348]
 position = Vector2(180, 180)
 rotation = -3.1415925
 target_position = Vector2(0, 500)
 collision_mask = 32768
 script = ExtResource("5_21xkr")
 
-[node name="DOWN" type="RayCast2D" parent="Position Tracker" unique_id=1983644018]
+[node name="DOWN" type="RayCast2D" parent="SubViewport/Position Tracker" unique_id=1983644018]
 position = Vector2(180, 180)
 target_position = Vector2(0, 500)
 collision_mask = 32768
 script = ExtResource("5_21xkr")
 
-[node name="Boss" parent="." unique_id=1702372058 node_paths=PackedStringArray("left", "right", "up", "down") instance=ExtResource("3_8gbba")]
+[node name="Boss" parent="SubViewport" unique_id=1702372058 node_paths=PackedStringArray("left", "right", "up", "down") instance=ExtResource("3_8gbba")]
 position = Vector2(180, 357)
 left = NodePath("../Position Tracker/LEFT")
 right = NodePath("../Position Tracker/RIGHT")
