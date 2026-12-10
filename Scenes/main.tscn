@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://ysg2if7u6s4e" path="res://Scripts/boss_raycast.gd" id="5_21xkr"]
 [ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="5_kry3j"]
 [ext_resource type="Shader" uid="uid://cadpcfd7i7xkb" path="res://Shaders/grid_scroller.gdshader" id="7_6bp64"]
+[ext_resource type="PackedScene" uid="uid://b6t5p6rthxxaj" path="res://Scenes/heart.tscn" id="8_344ge"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0cvp5"]
 viewport_path = NodePath("SubViewport")
@@ -35,7 +36,7 @@ shader_parameter/motion_speed2 = 0.015
 
 [node name="Main" type="Node2D" unique_id=371546970]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=485899941 node_paths=PackedStringArray("subviewport_node")]
+[node name="CRT" type="ColorRect" parent="." unique_id=485899941 node_paths=PackedStringArray("subviewport_node")]
 material = SubResource("ShaderMaterial_s7wsd")
 offset_right = 360.0
 offset_bottom = 360.0
@@ -45,7 +46,7 @@ subviewport_node = NodePath("../SubViewport")
 [node name="SubViewport" type="SubViewport" parent="." unique_id=704369403]
 size = Vector2i(360, 360)
 
-[node name="ColorRect" type="ColorRect" parent="SubViewport" unique_id=568173734]
+[node name="BG" type="ColorRect" parent="SubViewport" unique_id=568173734]
 material = SubResource("ShaderMaterial_s7rlf")
 offset_right = 400.0
 offset_bottom = 400.0
@@ -94,3 +95,6 @@ left = NodePath("../Position Tracker/LEFT")
 right = NodePath("../Position Tracker/RIGHT")
 up = NodePath("../Position Tracker/UP")
 down = NodePath("../Position Tracker/DOWN")
+
+[node name="Heart" parent="SubViewport" unique_id=874498514 instance=ExtResource("8_344ge")]
+position = Vector2(180, 180)
