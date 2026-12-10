@@ -55,6 +55,12 @@ func spawn_projectile():
 	bone.global_position = self.global_position
 	self.add_sibling(bone)
 
+func bone_ring():
+	var ring = preload("res://Scenes/bone_ring.tscn").instantiate()
+	ring.global_position = Vector2(180, 180)
+	self.add_sibling(ring)
+
 func _on_timer_timeout() -> void:
 	move()
-	spawn_projectile()
+	bone_ring()
+	#spawn_projectile()
