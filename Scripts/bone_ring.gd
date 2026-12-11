@@ -12,4 +12,5 @@ func _process(delta: float) -> void:
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	get_tree().get_first_node_in_group("Boss").reset()
 	self.queue_free()

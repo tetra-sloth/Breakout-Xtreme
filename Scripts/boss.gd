@@ -9,6 +9,15 @@ extends Area2D
 
 @onready var rays := [left, right, up, down]
 
+enum States {
+
+	Idle,
+	Attacking
+
+}
+
+@onready var state := States.Idle
+
 var boss_spawn := {}
 var free_raycasts: Array[RayCast2D] = []
 
@@ -56,11 +65,22 @@ func spawn_projectile():
 	self.add_sibling(bone)
 
 func bone_ring():
+	set_state(States.Attacking)
 	var ring = preload("res://Scenes/bone_ring.tscn").instantiate()
 	ring.global_position = Vector2(180, 180)
 	self.add_sibling(ring)
 
 func _on_timer_timeout() -> void:
-	move()
-	bone_ring()
+	if check_state(States.Idle):
+		move()
+		bone_ring()
 	#spawn_projectile()
+
+func check_state(check : States):
+	return state == check
+
+func set_state(set_to : States):
+	state = set_to
+
+func reset():
+	state = States.Idle

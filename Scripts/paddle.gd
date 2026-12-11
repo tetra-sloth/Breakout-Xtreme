@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 #@export var speed = 200
 
-var angular_velocity := 8.0
+var angular_velocity := 6.0
 var radius := 30
 @onready var pivot := get_viewport_rect().size / 2.0
 var angle := 0.0
@@ -14,3 +14,7 @@ func _physics_process(delta):
 	angle += dir * angular_velocity * delta
 	look_at(pivot)
 	self.global_position = pivot + Vector2(radius, 0).rotated(angle)
+
+
+func dmg(n : float):
+	GlobalVariables.health -= n

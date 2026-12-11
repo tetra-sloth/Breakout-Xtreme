@@ -88,7 +88,7 @@ target_position = Vector2(0, 500)
 collision_mask = 32768
 script = ExtResource("5_21xkr")
 
-[node name="Boss" parent="SubViewport" unique_id=1702372058 node_paths=PackedStringArray("camera", "left", "right", "up", "down") instance=ExtResource("3_8gbba")]
+[node name="Boss" parent="SubViewport" unique_id=1702372058 node_paths=PackedStringArray("camera", "left", "right", "up", "down") groups=["Boss"] instance=ExtResource("3_8gbba")]
 position = Vector2(180, 357)
 camera = NodePath("../Camera")
 left = NodePath("../Position Tracker/LEFT")
