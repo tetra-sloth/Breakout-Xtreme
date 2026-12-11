@@ -25,7 +25,7 @@ func _on_body_entered(body: Node2D) -> void:
 		camera.shake(4.0, 10.0)
 		audio.pitch_scale = randf_range(0.8, 1)
 		audio.play()
-		await audio.finished
+		#await get_tree().create_timer(0.66).timeout
 		get_tree().get_first_node_in_group("Boss").reset()
 		self.queue_free()
 		
