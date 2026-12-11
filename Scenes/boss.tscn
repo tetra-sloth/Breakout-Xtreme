@@ -88,6 +88,7 @@ animations = [{
 }]
 
 [node name="Boss" type="Area2D" unique_id=1702372058]
+z_index = 1
 script = ExtResource("1_wwfse")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2146553479]
@@ -96,7 +97,7 @@ scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
 animation = &"open"
 autoplay = "open"
-frame_progress = 0.51920396
+frame_progress = 0.99347854
 
 [node name="Timer" type="Timer" parent="." unique_id=2070976473 groups=["Boss"]]
 wait_time = 0.5

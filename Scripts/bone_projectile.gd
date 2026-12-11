@@ -2,7 +2,7 @@ extends Area2D
 
 @onready var camera = get_tree().get_first_node_in_group("Camera")
 
-const speed := 80.0
+const speed := 100.0
 
 func _ready() -> void:
 	camera.shake(3.0, 20.0)
@@ -13,6 +13,7 @@ func _process(delta: float) -> void:
 	global_position = global_position.move_toward(Vector2(180, 180), speed * delta)
 
 	if self.global_position == Vector2(180, 180):
+		get_tree().get_first_node_in_group("Core").hit()
 		get_tree().get_first_node_in_group("Boss").reset()
 		self.queue_free()
 

@@ -96,5 +96,5 @@ right = NodePath("../Position Tracker/RIGHT")
 up = NodePath("../Position Tracker/UP")
 down = NodePath("../Position Tracker/DOWN")
 
-[node name="Heart" parent="SubViewport" unique_id=874498514 instance=ExtResource("8_344ge")]
+[node name="Heart" parent="SubViewport" unique_id=874498514 groups=["Core"] instance=ExtResource("8_344ge")]
 position = Vector2(180, 180)

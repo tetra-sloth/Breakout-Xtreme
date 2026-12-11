@@ -1,9 +1,12 @@
 extends Area2D
 
-# Called when the node enters the scene tree for the first time.
+@export var anim : AnimationPlayer
+
+@onready var tween : Tween
+
 func _ready() -> void:
 	self.scale = Vector2(0.8, 0.8) #for some reason it doesnt work unless manually set
-	var tween = get_tree().create_tween()
+	tween = get_tree().create_tween()
 	self.rotation = randi_range(-360, 360)
 	tween.tween_property(self, "scale", Vector2(0.3, 0.3), 1.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	await tween.finished
@@ -22,6 +25,9 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
+		anim.play("hitflash")
+		tween.kill()
+		await anim.animation_finished
 		get_tree().get_first_node_in_group("Boss").reset()
 		self.queue_free()
 
