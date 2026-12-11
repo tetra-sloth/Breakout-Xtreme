@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://c5x3k67mntjao" path="res://Scripts/bone_projectile.gd" id="1_t2v8y"]
 [ext_resource type="Texture2D" uid="uid://cs05a7dj5mow8" path="res://Assets/bone.png" id="2_t2v8y"]
+[ext_resource type="AudioStream" uid="uid://dud068n4trl4x" path="res://Audio/projectile.wav" id="3_afydo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(28, 6)
 
-[node name="Bone Projectile" type="Area2D" unique_id=821975899]
+[node name="Bone Projectile" type="Area2D" unique_id=821975899 node_paths=PackedStringArray("audio")]
 script = ExtResource("1_t2v8y")
+audio = NodePath("AudioStreamPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1996306761]
 position = Vector2(0, -0.99999994)
@@ -16,6 +18,10 @@ texture = ExtResource("2_t2v8y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=666904068]
 shape = SubResource("RectangleShape2D_s7wsd")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=306527653]
+stream = ExtResource("3_afydo")
+volume_db = 8.0
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

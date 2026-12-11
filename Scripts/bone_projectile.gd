@@ -2,6 +2,8 @@ extends Area2D
 
 @onready var camera = get_tree().get_first_node_in_group("Camera")
 
+@export var audio : AudioStreamPlayer
+
 const speed := 100.0
 
 func _ready() -> void:
@@ -11,7 +13,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	global_position = global_position.move_toward(Vector2(180, 180), speed * delta)
-
 	# if self.global_position == Vector2(180, 180):
 	# 	get_tree().get_first_node_in_group("Core").hit()
 	# 	get_tree().get_first_node_in_group("Boss").reset()
@@ -22,8 +23,12 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		camera.shake(4.0, 10.0)
+		audio.pitch_scale = randf_range(0.8, 1)
+		audio.play()
+		await audio.finished
 		get_tree().get_first_node_in_group("Boss").reset()
 		self.queue_free()
+		
 
 
 func _on_area_entered(area: Area2D) -> void:
