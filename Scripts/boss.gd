@@ -82,7 +82,7 @@ func bone_ring():
 	self.add_sibling(ring)
 
 func bone_barrage():
-	self.visible = true
+	self.visible = false
 	set_state(States.Attacking)
 	var barrage = preload("res://Scenes/bone_barrage.tscn").instantiate()
 	barrage.global_position = self.global_position

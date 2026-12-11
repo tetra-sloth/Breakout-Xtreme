@@ -94,7 +94,7 @@ _data = {
 &"hitflash": SubResource("Animation_v4aiu")
 }
 
-[node name="Heart" type="Area2D" unique_id=874498514 node_paths=PackedStringArray("anim", "audio")]
+[node name="Heart" type="Area2D" unique_id=1125019149 node_paths=PackedStringArray("anim", "audio")]
 script = ExtResource("1_jgxw8")
 anim = NodePath("AnimationPlayer")
 audio = NodePath("AudioStreamPlayer")

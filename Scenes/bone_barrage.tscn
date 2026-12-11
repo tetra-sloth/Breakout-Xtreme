@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dn3drb3fm2nj8" path="res://Scripts/bone_barrage.gd" id="1_4j6x1"]
 [ext_resource type="Texture2D" uid="uid://iwwgot1fq1hv" path="res://Assets/placeholder.png" id="1_qbl7p"]
+[ext_resource type="Texture2D" uid="uid://bnglpd7l48qqm" path="res://Assets/barrage.png" id="3_q14wy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
-size = Vector2(210, 358)
+size = Vector2(106, 358)
 
 [sub_resource type="Animation" id="Animation_qbl7p"]
 length = 0.001
@@ -32,10 +33,69 @@ tracks/1/keys = {
 "update": 1,
 "values": [ExtResource("1_qbl7p")]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-28, -105)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D3:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite2D3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-28, -105)]
+}
 
 [sub_resource type="Animation" id="Animation_4j6x1"]
 resource_name = "attack"
-length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -60,6 +120,66 @@ tracks/1/keys = {
 "update": 1,
 "values": [ExtResource("1_qbl7p")]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-28, 0), Vector2(-28, -306)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D3:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.7, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite2D3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.7, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-28, 0), Vector2(-28, -306)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_q14wy"]
 _data = {
@@ -72,15 +192,26 @@ modulate = Color(0.8352941, 0, 0.07450981, 0.25490198)
 script = ExtResource("1_4j6x1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=73431374]
+visible = false
 position = Vector2(0, -180)
 texture = ExtResource("1_qbl7p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1152858028]
-position = Vector2(4, -180)
+position = Vector2(1, -180)
 shape = SubResource("RectangleShape2D_s7wsd")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1361069052]
 libraries/ = SubResource("AnimationLibrary_q14wy")
 autoplay = &"attack"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1738816479]
+position = Vector2(-28, -105)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_q14wy")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1841294326]
+position = Vector2(-28, -105)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_q14wy")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
