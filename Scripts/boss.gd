@@ -23,7 +23,8 @@ var free_raycasts: Array[RayCast2D] = []
 
 var ct = down
 
-var weighted_attacks := [spawn_projectile, spawn_projectile, spawn_projectile, bone_ring, bone_ring]
+var attack_weights := {"projectile": 30000,
+						"ring": 50000}
 
 func _ready() -> void:
 	boss_spawn = {
@@ -78,12 +79,16 @@ func bone_ring():
 
 func attack():
 	set_state(States.Attacking)
-	var c = randi_range(0, len(weighted_attacks)-1)
-	weighted_attacks[c].call()
+	var c = randi_range(0, 50000-1)
+	if c <= attack_weights["projectile"]:
+		spawn_projectile()
+	elif c <= attack_weights["ring"]:
+		bone_ring()
+	
 
 func _on_timer_timeout() -> void:
 	if check_state(States.Idle):
-		await move()
+		move()
 		attack()
 		# move()
 		# bone_ring()
