@@ -87,6 +87,7 @@ func bone_barrage():
 	var barrage = preload("res://Scenes/bone_barrage.tscn").instantiate()
 	barrage.global_position = self.global_position
 	barrage.rotation = self.rotation
+	camera.shake(10.0, 1.0)
 	self.add_sibling(barrage)
 
 
