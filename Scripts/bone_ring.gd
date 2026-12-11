@@ -1,6 +1,7 @@
 extends Area2D
 
 @export var anim : AnimationPlayer
+@onready var camera = get_tree().get_first_node_in_group("Camera")
 
 @onready var tween : Tween
 
@@ -25,6 +26,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
+		camera.shake(4.0, 10.0)
 		anim.play("hitflash")
 		tween.kill()
 		await anim.animation_finished
