@@ -23,8 +23,11 @@ var free_raycasts: Array[RayCast2D] = []
 
 var ct = down
 
+#var current_ray : Vector3
+
 var attack_weights := {"projectile": 30000,
-						"ring": 50000}
+						"ring": 50000,
+						"barrage": 60000}
 
 func _ready() -> void:
 	boss_spawn = {
@@ -47,11 +50,12 @@ func _process(delta: float) -> void:
 func move():
 	self.visible = false
 	var c = free_raycasts[randi_range(0, len(free_raycasts)-1)]
+	#current_ray = boss_spawn[c]
 	if c != ct:
 		ct = c
 		camera.shake(2.0, 10.0)
 		self.global_position = Vector2(boss_spawn[c].x, boss_spawn[c].y)
-		self.rotation = boss_spawn[c].z
+		self.rotation = deg_to_rad(boss_spawn[c].z)
 		self.visible = true
 		return
 	else:
@@ -77,13 +81,24 @@ func bone_ring():
 	ring.global_position = Vector2(180, 180)
 	self.add_sibling(ring)
 
+func bone_barrage():
+	self.visible = true
+	set_state(States.Attacking)
+	var barrage = preload("res://Scenes/bone_barrage.tscn").instantiate()
+	barrage.global_position = self.global_position
+	barrage.rotation = self.rotation
+	self.add_sibling(barrage)
+
+
 func attack():
 	set_state(States.Attacking)
-	var c = randi_range(0, 50000-1)
+	var c = randi_range(0, 60000)
 	if c <= attack_weights["projectile"]:
 		spawn_projectile()
 	elif c <= attack_weights["ring"]:
 		bone_ring()
+	elif c <= attack_weights["barrage"]:
+		bone_barrage()
 	
 
 func _on_timer_timeout() -> void:
