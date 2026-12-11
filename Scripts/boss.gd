@@ -22,6 +22,9 @@ var boss_spawn := {}
 var free_raycasts: Array[RayCast2D] = []
 
 var ct = down
+
+var weighted_attacks := [spawn_projectile, spawn_projectile, spawn_projectile, bone_ring, bone_ring]
+
 func _ready() -> void:
 	boss_spawn = {
 		#left: Vector2(-360, 0),
@@ -37,17 +40,19 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	#print(free_raycasts.size())
 	update_rays()
 
 
 func move():
+	self.visible = false
 	var c = free_raycasts[randi_range(0, len(free_raycasts)-1)]
 	if c != ct:
 		ct = c
 		camera.shake(2.0, 10.0)
 		self.global_position = Vector2(boss_spawn[c].x, boss_spawn[c].y)
 		self.rotation = boss_spawn[c].z
+		self.visible = true
+		return
 	else:
 		move()
 	
@@ -65,15 +70,23 @@ func spawn_projectile():
 	self.add_sibling(bone)
 
 func bone_ring():
+	self.visible = false
 	set_state(States.Attacking)
 	var ring = preload("res://Scenes/bone_ring.tscn").instantiate()
 	ring.global_position = Vector2(180, 180)
 	self.add_sibling(ring)
 
+func attack():
+	set_state(States.Attacking)
+	var c = randi_range(0, len(weighted_attacks)-1)
+	weighted_attacks[c].call()
+
 func _on_timer_timeout() -> void:
 	if check_state(States.Idle):
-		move()
-		bone_ring()
+		await move()
+		attack()
+		# move()
+		# bone_ring()
 	#spawn_projectile()
 
 func check_state(check : States):
