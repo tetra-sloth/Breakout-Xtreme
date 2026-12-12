@@ -6,13 +6,16 @@ extends Area2D
 
 const speed := 100.0
 
+var can_move := true
+
 func _ready() -> void:
 	camera.shake(3.0, 20.0)
 	look_at(Vector2(180, 180))
 
 
 func _process(delta: float) -> void:
-	global_position = global_position.move_toward(Vector2(180, 180), speed * delta)
+	if can_move:
+		global_position = global_position.move_toward(Vector2(180, 180), speed * delta)
 	# if self.global_position == Vector2(180, 180):
 	# 	get_tree().get_first_node_in_group("Core").hit()
 	# 	get_tree().get_first_node_in_group("Boss").reset()
@@ -25,7 +28,8 @@ func _on_body_entered(body: Node2D) -> void:
 		camera.shake(4.0, 10.0)
 		audio.pitch_scale = randf_range(0.8, 1)
 		audio.play()
-		#await get_tree().create_timer(0.66).timeout
+		can_move = false
+		await get_tree().create_timer(0.1).timeout
 		get_tree().get_first_node_in_group("Boss").reset()
 		self.queue_free()
 		
