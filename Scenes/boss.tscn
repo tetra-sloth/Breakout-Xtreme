@@ -3,9 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://bmovbfadebf5v" path="res://Assets/skeleton_placeholder.png" id="1_0154r"]
 [ext_resource type="Script" uid="uid://dtld7wi1bn2k7" path="res://Scripts/boss.gd" id="1_wwfse"]
 [ext_resource type="Texture2D" uid="uid://3nba1ytando6" path="res://Assets/hand_open_close.png" id="3_cxrok"]
+[ext_resource type="Texture2D" uid="uid://b8x6uex47775h" path="res://Assets/hand_gun.png" id="4_ukjjc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukjjc"]
 atlas = ExtResource("1_0154r")
+region = Rect2(0, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0blv"]
+atlas = ExtResource("4_ukjjc")
 region = Rect2(0, 0, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n725y"]
@@ -56,6 +61,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_r0blv")
+}],
+"loop": 1,
+"name": &"gun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_n725y")
 }, {
 "duration": 1.0,
@@ -87,17 +100,38 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Boss" type="Area2D" unique_id=1702372058]
+[node name="Boss" type="Area2D" unique_id=1702372058 node_paths=PackedStringArray("gun_point_no_flip", "gun_point_flip", "gun_position", "regular_position")]
 z_index = 1
 script = ExtResource("1_wwfse")
+gun_point_no_flip = NodePath("non_flip")
+gun_point_flip = NodePath("flip")
+gun_position = NodePath("gun_pos")
+regular_position = NodePath("reg_pos")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2146553479]
-position = Vector2(0, -22)
+position = Vector2(0, -25)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
 animation = &"open"
 autoplay = "open"
-frame_progress = 0.32568684
+
+[node name="gun_pos" type="Marker2D" parent="." unique_id=1320875638]
+position = Vector2(1.5987212e-13, -30)
+rotation = 1.5707964
+scale = Vector2(0.2, 0.2)
+
+[node name="non_flip" type="Marker2D" parent="." unique_id=177363016]
+position = Vector2(-7.9999995, -60.999996)
+rotation = 1.5707964
+scale = Vector2(0.2, 0.2)
+
+[node name="flip" type="Marker2D" parent="." unique_id=1051802608]
+position = Vector2(8.999998, -60.999996)
+rotation = 1.5707964
+scale = Vector2(0.2, 0.2)
+
+[node name="reg_pos" type="Marker2D" parent="." unique_id=54483066]
+position = Vector2(0, -25)
 
 [node name="Tests" type="Timer" parent="." unique_id=2070976473 groups=["Boss"]]
 wait_time = 0.5

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cox5jnpjrmbdg" path="res://Scripts/heart.gd" id="1_jgxw8"]
 [ext_resource type="Shader" uid="uid://catapsj25v13p" path="res://Shaders/hitflash.gdshader" id="1_v4aiu"]
 [ext_resource type="AudioStream" uid="uid://d4nhoph3mvlqw" path="res://Audio/heart.wav" id="4_rycqq"]
+[ext_resource type="Texture2D" uid="uid://b45v0yrwhoq7x" path="res://Assets/blood_splatter.png" id="5_6wkup"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m6c2j"]
 resource_local_to_scene = true
@@ -94,10 +95,40 @@ _data = {
 &"hitflash": SubResource("Animation_v4aiu")
 }
 
-[node name="Heart" type="Area2D" unique_id=1125019149 node_paths=PackedStringArray("anim", "audio")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4obt7"]
+atlas = ExtResource("5_6wkup")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atbr1"]
+atlas = ExtResource("5_6wkup")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhnby"]
+atlas = ExtResource("5_6wkup")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7rlf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4obt7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atbr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhnby")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Heart" type="Area2D" unique_id=1125019149 node_paths=PackedStringArray("anim", "audio", "splatter")]
 script = ExtResource("1_jgxw8")
 anim = NodePath("AnimationPlayer")
 audio = NodePath("AudioStreamPlayer")
+splatter = NodePath("Hurt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=497742438]
 material = SubResource("ShaderMaterial_m6c2j")
@@ -116,3 +147,13 @@ libraries/ = SubResource("AnimationLibrary_jgxw8")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1585357509]
 stream = ExtResource("4_rycqq")
 pitch_scale = 1.71
+
+[node name="Hurt" type="AnimatedSprite2D" parent="." unique_id=827797457]
+visible = false
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_s7rlf")
+autoplay = "default"
+frame = 2
+frame_progress = 1.0
+
+[connection signal="animation_finished" from="Hurt" to="." method="_on_hurt_animation_finished"]

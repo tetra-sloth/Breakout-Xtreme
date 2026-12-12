@@ -7,6 +7,13 @@ extends Area2D
 @export var up: RayCast2D
 @export var down: RayCast2D
 
+@export var gun_point_no_flip : Marker2D
+@export var gun_point_flip : Marker2D
+@export var gun_position : Marker2D
+
+@export var regular_position : Marker2D
+
+@onready var actual_gun_point := gun_point_no_flip
 @onready var rays := [left, right, up, down]
 
 enum States {
@@ -57,6 +64,12 @@ func move():
 		self.global_position = Vector2(boss_spawn[c].x, boss_spawn[c].y)
 		self.rotation = deg_to_rad(boss_spawn[c].z)
 		self.visible = true
+		if c == left:
+			$AnimatedSprite2D.flip_v = true
+			actual_gun_point = gun_point_flip
+		else:
+			$AnimatedSprite2D.flip_v = false
+			actual_gun_point = gun_point_no_flip
 		return
 	else:
 		move()
@@ -70,8 +83,15 @@ func update_rays():
 
 
 func spawn_projectile():
+	self.visible = false
+	$AnimatedSprite2D.position = gun_position.position
+	$AnimatedSprite2D.animation = "gun"
+	$AnimatedSprite2D.rotation = deg_to_rad(90)
+	$AnimatedSprite2D.scale = Vector2(0.2, 0.2)
+	self.visible = true
 	var bone = preload("res://Scenes/bone_projectile.tscn").instantiate()
-	bone.global_position = self.global_position
+	bone.global_position = actual_gun_point.global_position
+	bone.rotation = self.rotation
 	self.add_sibling(bone)
 
 func bone_ring():
@@ -82,13 +102,15 @@ func bone_ring():
 	self.add_sibling(ring)
 
 func bone_barrage():
-	self.visible = false
+	self.visible = true
 	set_state(States.Attacking)
 	var barrage = preload("res://Scenes/bone_barrage.tscn").instantiate()
 	barrage.global_position = self.global_position
 	barrage.rotation = self.rotation
 	# camera.shake(10.0, 1.0)
 	self.add_sibling(barrage)
+	await get_tree().create_timer(0.4).timeout
+	self.visible = false
 
 
 func attack():
@@ -117,4 +139,10 @@ func set_state(set_to : States):
 	state = set_to
 
 func reset():
+	self.visible = false
+	$AnimatedSprite2D.scale = Vector2(0.5, 0.5)
+	$AnimatedSprite2D.animation = "open"
+	$AnimatedSprite2D.position = regular_position.position
+	$AnimatedSprite2D.rotation = deg_to_rad(0)
+	$AnimatedSprite2D.flip_v = false
 	state = States.Idle

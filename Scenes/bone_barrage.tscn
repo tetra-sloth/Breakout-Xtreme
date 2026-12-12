@@ -189,6 +189,7 @@ _data = {
 
 [node name="Bone Barrage" type="Area2D" unique_id=231700912 node_paths=PackedStringArray("anim")]
 modulate = Color(0.8352941, 0, 0.07450981, 0.25490198)
+z_index = 5
 script = ExtResource("1_4j6x1")
 anim = NodePath("AnimationPlayer")
 
