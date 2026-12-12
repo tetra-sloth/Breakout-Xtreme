@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dn3drb3fm2nj8" path="res://Scripts/bone_barrage.gd" id="1_4j6x1"]
 [ext_resource type="Texture2D" uid="uid://iwwgot1fq1hv" path="res://Assets/placeholder.png" id="1_qbl7p"]
 [ext_resource type="Texture2D" uid="uid://bnglpd7l48qqm" path="res://Assets/barrage.png" id="3_q14wy"]
+[ext_resource type="AudioStream" uid="uid://didg67x4gs8i1" path="res://Audio/barrage.wav" id="4_2uair"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7wsd"]
 size = Vector2(40, 180)
@@ -93,6 +94,18 @@ tracks/6/keys = {
 "update": 0,
 "values": [Vector2(-28, -105)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AudioStreamPlayer:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_4j6x1"]
 resource_name = "attack"
@@ -180,6 +193,18 @@ tracks/6/keys = {
 "update": 0,
 "values": [Vector2(-28, 0), Vector2(-28, -306)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AudioStreamPlayer:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_q14wy"]
 _data = {
@@ -215,6 +240,11 @@ texture = ExtResource("3_q14wy")
 position = Vector2(-28, -105)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_q14wy")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=533000319]
+stream = ExtResource("4_2uair")
+volume_db = 0.4
+pitch_scale = 0.6
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

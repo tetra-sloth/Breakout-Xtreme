@@ -1,4 +1,3 @@
 extends Node
 
-@onready var health := 100.0
-@onready var bone_health := 300.0
+@onready var health := 300.0

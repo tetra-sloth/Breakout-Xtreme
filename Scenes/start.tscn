@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://b215eqa607sw0"]
+
+[ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="1_lb6bl"]
+[ext_resource type="Script" uid="uid://c840rvu8oojtm" path="res://Scripts/start.gd" id="1_o3wvq"]
+[ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="2_rk01k"]
+[ext_resource type="Texture2D" uid="uid://c6i35i0kkyuy" path="res://Assets/speedometer.png" id="4_lb6bl"]
+[ext_resource type="PackedScene" uid="uid://blhi8x5ut2a7m" path="res://Scenes/camera.tscn" id="4_pg4io"]
+[ext_resource type="Texture2D" uid="uid://llr1ebeh3suh" path="res://Assets/speedometer_fire.png" id="6_iceld"]
+[ext_resource type="Texture2D" uid="uid://1n3rd574d21l" path="res://Assets/speedometer_bone_1.png" id="6_pg4io"]
+[ext_resource type="AudioStream" uid="uid://cookxwjdj5v2k" path="res://Audio/tick.wav" id="7_pg4io"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_iceld"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7pwkw"]
+resource_local_to_scene = true
+shader = ExtResource("1_lb6bl")
+shader_parameter/tex = SubResource("ViewportTexture_iceld")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.0
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pwkw"]
+atlas = ExtResource("4_lb6bl")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bn4p"]
+atlas = ExtResource("6_iceld")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmsyr"]
+atlas = ExtResource("6_iceld")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knwj7"]
+atlas = ExtResource("6_iceld")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7wsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pwkw")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bn4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmsyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knwj7")
+}],
+"loop": 1,
+"name": &"fire",
+"speed": 6.0
+}]
+
+[sub_resource type="Animation" id="Animation_o3wvq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/Sprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/Marker2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-2.532621]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:trigger")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_pg4io"]
+resource_name = "default"
+length = 1.0000091207116841
+step = 0.09090909
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewport/Sprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewport/Marker2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.29999998, 0.39999998, 0.49999997, 0.59999996, 0.6999999, 0.79999995, 0.8999999, 1.0000092),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-2.532621, -2.0225773, -1.37201, -0.9407736, -0.53953, -0.24209318, 0.0, 0.4813084, 0.9124807, 1.3420736, 1.8847536]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:trigger")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.19999999, 0.29999998, 0.39999998, 0.49999997, 0.59999996, 0.6999999, 0.79999995, 0.8999999, 0.99999994),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, true, true, true, true, true, true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iceld"]
+_data = {
+&"RESET": SubResource("Animation_o3wvq"),
+&"default": SubResource("Animation_pg4io")
+}
+
+[node name="Start" type="Node2D" unique_id=1059806739 node_paths=PackedStringArray("camera", "audio")]
+script = ExtResource("1_o3wvq")
+camera = NodePath("SubViewport/Camera")
+audio = NodePath("SubViewport/AudioStreamPlayer")
+trigger = true
+
+[node name="CRT" type="ColorRect" parent="." unique_id=1016148768 node_paths=PackedStringArray("subviewport_node")]
+material = SubResource("ShaderMaterial_7pwkw")
+offset_right = 360.0
+offset_bottom = 360.0
+script = ExtResource("2_rk01k")
+subviewport_node = NodePath("../SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1362906033]
+size = Vector2i(360, 360)
+
+[node name="Camera" parent="SubViewport" unique_id=970803550 instance=ExtResource("4_pg4io")]
+position = Vector2(180, 180)
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="SubViewport" unique_id=1364103536]
+position = Vector2(180, 180)
+sprite_frames = SubResource("SpriteFrames_s7wsd")
+autoplay = "default"
+
+[node name="Marker2D" type="Marker2D" parent="SubViewport" unique_id=896249016]
+position = Vector2(180, 198)
+rotation = -2.532621
+
+[node name="Sprite2D2" type="Sprite2D" parent="SubViewport/Marker2D" unique_id=866576128]
+position = Vector2(0, -18)
+texture = ExtResource("6_pg4io")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SubViewport" unique_id=396587351]
+stream = ExtResource("7_pg4io")
+pitch_scale = 0.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=246970960]
+libraries/ = SubResource("AnimationLibrary_iceld")
+autoplay = &"default"

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dtld7wi1bn2k7" path="res://Scripts/boss.gd" id="1_wwfse"]
 [ext_resource type="Texture2D" uid="uid://3nba1ytando6" path="res://Assets/hand_open_close.png" id="3_cxrok"]
 [ext_resource type="Texture2D" uid="uid://br81e25gxhwwl" path="res://Assets/shoot.png" id="3_ukjjc"]
+[ext_resource type="AudioStream" uid="uid://rfcs7ibcw153" path="res://Audio/shoot.wav" id="5_n725y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukjjc"]
 atlas = ExtResource("1_0154r")
@@ -156,9 +157,10 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Boss" type="Area2D" unique_id=1702372058 node_paths=PackedStringArray("gun_point_no_flip", "gun_point_flip", "gun_position", "regular_position")]
+[node name="Boss" type="Area2D" unique_id=1702372058 node_paths=PackedStringArray("audio", "gun_point_no_flip", "gun_point_flip", "gun_position", "regular_position")]
 z_index = 12
 script = ExtResource("1_wwfse")
+audio = NodePath("AudioStreamPlayer")
 gun_point_no_flip = NodePath("non_flip")
 gun_point_flip = NodePath("flip")
 gun_position = NodePath("gun_pos")
@@ -170,7 +172,7 @@ scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
 animation = &"gun"
 autoplay = "open"
-frame_progress = 0.25551438
+frame_progress = 0.0062600803
 
 [node name="gun_pos" type="Marker2D" parent="." unique_id=1320875638]
 position = Vector2(1.5987212e-13, -30)
@@ -193,5 +195,8 @@ position = Vector2(0, -25)
 [node name="Tests" type="Timer" parent="." unique_id=2070976473 groups=["Boss"]]
 wait_time = 0.5
 autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1784369094]
+stream = ExtResource("5_n725y")
 
 [connection signal="timeout" from="Tests" to="." method="_on_timer_timeout"]

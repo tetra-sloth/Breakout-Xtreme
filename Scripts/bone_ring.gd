@@ -1,5 +1,7 @@
 extends Area2D
 
+@export var audio: AudioStreamPlayer
+
 @export var anim : AnimationPlayer
 @onready var camera = get_tree().get_first_node_in_group("Camera")
 
@@ -10,6 +12,7 @@ func _ready() -> void:
 	tween = get_tree().create_tween()
 	self.rotation = randi_range(-360, 360)
 	tween.tween_property(self, "scale", Vector2(0.3, 0.3), 1.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+	audio.play()
 	await tween.finished
 	get_tree().get_first_node_in_group("Boss").reset()
 	self.queue_free()

@@ -7,6 +7,8 @@ extends Area2D
 @export var up: RayCast2D
 @export var down: RayCast2D
 
+@export var audio: AudioStreamPlayer
+
 @export var gun_point_no_flip : Marker2D
 @export var gun_point_flip : Marker2D
 @export var gun_position : Marker2D
@@ -93,6 +95,8 @@ func spawn_projectile():
 	var bone = preload("res://Scenes/bone_projectile.tscn").instantiate()
 	bone.global_position = actual_gun_point.global_position
 	bone.rotation = self.rotation
+	audio.play(0.0)
+	GlobalVariables.health -= 10
 	self.add_sibling(bone)
 
 func bone_ring():
@@ -100,9 +104,11 @@ func bone_ring():
 	set_state(States.Attacking)
 	var ring = preload("res://Scenes/bone_ring.tscn").instantiate()
 	ring.global_position = Vector2(180, 180)
+	GlobalVariables.health -= 20
 	self.add_sibling(ring)
 
 func bone_barrage():
+	$AnimatedSprite2D.flip_v = false
 	self.visible = true
 	set_state(States.Attacking)
 	var barrage = preload("res://Scenes/bone_barrage.tscn").instantiate()
@@ -111,6 +117,7 @@ func bone_barrage():
 	# camera.shake(10.0, 1.0)
 	self.add_sibling(barrage)
 	await get_tree().create_timer(0.4).timeout
+	GlobalVariables.health -= 30
 	self.visible = false
 
 
