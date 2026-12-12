@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://du5d6vr8l711" path="res://Shaders/CRT(no scan lines).gdshader" id="1_lb6bl"]
 [ext_resource type="Script" uid="uid://c840rvu8oojtm" path="res://Scripts/start.gd" id="1_o3wvq"]
 [ext_resource type="Script" uid="uid://cq8ui65dljcss" path="res://Scripts/crt.gd" id="2_rk01k"]
+[ext_resource type="Shader" uid="uid://dr0vnfse0gtst" path="res://Shaders/dot_bg.gdshader" id="4_7pwkw"]
 [ext_resource type="Texture2D" uid="uid://c6i35i0kkyuy" path="res://Assets/speedometer.png" id="4_lb6bl"]
 [ext_resource type="PackedScene" uid="uid://blhi8x5ut2a7m" path="res://Scenes/camera.tscn" id="4_pg4io"]
 [ext_resource type="Texture2D" uid="uid://llr1ebeh3suh" path="res://Assets/speedometer_fire.png" id="6_iceld"]
@@ -21,6 +22,13 @@ shader_parameter/curve = 0.0
 shader_parameter/color_offset = 0.0
 shader_parameter/mask_brightness = 1.0
 shader_parameter/aspect = 0.75
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s7wsd"]
+shader = ExtResource("4_7pwkw")
+shader_parameter/background_color = Color(0, 0, 0.07450981, 1)
+shader_parameter/foreground_color = Color(0.36862746, 0, 0, 1)
+shader_parameter/grid_size = 50.0
+shader_parameter/dot_size = 0.1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7pwkw"]
 atlas = ExtResource("4_lb6bl")
@@ -164,6 +172,13 @@ subviewport_node = NodePath("../SubViewport")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1362906033]
 size = Vector2i(360, 360)
+
+[node name="BG" type="ColorRect" parent="SubViewport" unique_id=445430106]
+material = SubResource("ShaderMaterial_s7wsd")
+offset_left = -218.0
+offset_top = -218.0
+offset_right = 618.0
+offset_bottom = 618.0
 
 [node name="Camera" parent="SubViewport" unique_id=970803550 instance=ExtResource("4_pg4io")]
 position = Vector2(180, 180)
