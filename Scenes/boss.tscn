@@ -3,15 +3,47 @@
 [ext_resource type="Texture2D" uid="uid://bmovbfadebf5v" path="res://Assets/skeleton_placeholder.png" id="1_0154r"]
 [ext_resource type="Script" uid="uid://dtld7wi1bn2k7" path="res://Scripts/boss.gd" id="1_wwfse"]
 [ext_resource type="Texture2D" uid="uid://3nba1ytando6" path="res://Assets/hand_open_close.png" id="3_cxrok"]
-[ext_resource type="Texture2D" uid="uid://b8x6uex47775h" path="res://Assets/hand_gun.png" id="4_ukjjc"]
+[ext_resource type="Texture2D" uid="uid://br81e25gxhwwl" path="res://Assets/shoot.png" id="3_ukjjc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukjjc"]
 atlas = ExtResource("1_0154r")
 region = Rect2(0, 0, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0blv"]
-atlas = ExtResource("4_ukjjc")
+atlas = ExtResource("3_ukjjc")
 region = Rect2(0, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42olf"]
+atlas = ExtResource("3_ukjjc")
+region = Rect2(300, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbq6j"]
+atlas = ExtResource("3_ukjjc")
+region = Rect2(600, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ursto"]
+atlas = ExtResource("3_ukjjc")
+region = Rect2(1200, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lo233"]
+atlas = ExtResource("3_ukjjc")
+region = Rect2(1500, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3eom"]
+atlas = ExtResource("3_ukjjc")
+region = Rect2(1800, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xxu5"]
+atlas = ExtResource("3_ukjjc")
+region = Rect2(2100, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewv5o"]
+atlas = ExtResource("3_ukjjc")
+region = Rect2(0, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5t2u"]
+atlas = ExtResource("3_ukjjc")
+region = Rect2(300, 300, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n725y"]
 atlas = ExtResource("3_cxrok")
@@ -62,10 +94,34 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r0blv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42olf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbq6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ursto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lo233")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3eom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xxu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewv5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5t2u")
 }],
 "loop": 1,
 "name": &"gun",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -101,7 +157,7 @@ animations = [{
 }]
 
 [node name="Boss" type="Area2D" unique_id=1702372058 node_paths=PackedStringArray("gun_point_no_flip", "gun_point_flip", "gun_position", "regular_position")]
-z_index = 1
+z_index = 12
 script = ExtResource("1_wwfse")
 gun_point_no_flip = NodePath("non_flip")
 gun_point_flip = NodePath("flip")
@@ -112,8 +168,9 @@ regular_position = NodePath("reg_pos")
 position = Vector2(0, -25)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s7wsd")
-animation = &"open"
+animation = &"gun"
 autoplay = "open"
+frame_progress = 0.25551438
 
 [node name="gun_pos" type="Marker2D" parent="." unique_id=1320875638]
 position = Vector2(1.5987212e-13, -30)
@@ -121,12 +178,12 @@ rotation = 1.5707964
 scale = Vector2(0.2, 0.2)
 
 [node name="non_flip" type="Marker2D" parent="." unique_id=177363016]
-position = Vector2(-7.9999995, -60.999996)
+position = Vector2(-7.9999995, -39)
 rotation = 1.5707964
 scale = Vector2(0.2, 0.2)
 
 [node name="flip" type="Marker2D" parent="." unique_id=1051802608]
-position = Vector2(8.999998, -60.999996)
+position = Vector2(8.999998, -39)
 rotation = 1.5707964
 scale = Vector2(0.2, 0.2)
 

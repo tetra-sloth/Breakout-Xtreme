@@ -89,6 +89,7 @@ func spawn_projectile():
 	$AnimatedSprite2D.rotation = deg_to_rad(90)
 	$AnimatedSprite2D.scale = Vector2(0.2, 0.2)
 	self.visible = true
+	await get_tree().create_timer(0.1).timeout
 	var bone = preload("res://Scenes/bone_projectile.tscn").instantiate()
 	bone.global_position = actual_gun_point.global_position
 	bone.rotation = self.rotation

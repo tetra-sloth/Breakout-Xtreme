@@ -7,6 +7,7 @@
 size = Vector2(6, 24)
 
 [node name="Paddle" type="CharacterBody2D" unique_id=1842957477 groups=["Player"]]
+z_index = 4
 script = ExtResource("1_krcey")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=748580768]
